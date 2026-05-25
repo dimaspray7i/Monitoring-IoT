@@ -1,0 +1,163 @@
+/* Import Google Fonts - Poppins */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+/* Tailwind Directives */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom Base Styles */
+@layer base {
+  * {
+    @apply font-poppins;
+  }
+
+  body {
+    @apply bg-iot-darker text-white antialiased;
+    background: linear-gradient(135deg, #050505 0%, #1a0505 50%, #0f0f0f 100%);
+    min-height: 100vh;
+  }
+
+  /* Custom Scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-iot-dark;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-iot-red-700 rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-iot-red-600;
+  }
+
+  /* Selection Color */
+  ::selection {
+    @apply bg-iot-red-500 text-white;
+  }
+}
+
+/* Component Styles */
+@layer components {
+  /* Glassmorphism Card */
+  .glass-card {
+    @apply backdrop-blur-xl bg-white/5 border border-white/10 rounded-2xl shadow-glass;
+  }
+
+  .glass-card-hover {
+    @apply glass-card transition-all duration-300 hover:bg-white/10 hover:border-white/20 hover:shadow-glow-red;
+  }
+
+  /* Button Styles */
+  .btn-primary {
+    @apply px-6 py-3 bg-gradient-to-r from-iot-red-600 to-iot-burgundy-500 
+           text-white font-semibold rounded-xl shadow-glow-red 
+           hover:from-iot-red-500 hover:to-iot-burgundy-400 
+           hover:shadow-glow-burgundy hover:scale-105 
+           active:scale-95 transition-all duration-300;
+  }
+
+  .btn-secondary {
+    @apply px-6 py-3 bg-white/10 text-white font-semibold rounded-xl 
+           border border-white/20 backdrop-blur-sm
+           hover:bg-white/20 hover:border-white/30 
+           hover:scale-105 active:scale-95 
+           transition-all duration-300;
+  }
+
+  /* Input Styles */
+  .input-iot {
+    @apply w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl 
+           text-white placeholder-white/40 
+           focus:outline-none focus:border-iot-red-500 focus:ring-2 focus:ring-iot-red-500/20 
+           transition-all duration-300;
+  }
+
+  /* Sidebar Item */
+  .sidebar-item {
+    @apply flex items-center gap-3 px-4 py-3 rounded-xl 
+           text-white/70 hover:text-white hover:bg-white/10 
+           transition-all duration-300 cursor-pointer;
+  }
+
+  .sidebar-item.active {
+    @apply bg-gradient-to-r from-iot-red-600/20 to-iot-burgundy-500/20 
+           text-white border-l-4 border-iot-red-500;
+  }
+
+  /* Stat Card */
+  .stat-card {
+    @apply glass-card p-6 hover:shadow-glow-red transition-all duration-300;
+  }
+
+  /* Badge */
+  .badge-online {
+    @apply px-3 py-1 bg-green-500/20 text-green-400 rounded-full 
+           text-xs font-medium border border-green-500/30;
+  }
+
+  .badge-offline {
+    @apply px-3 py-1 bg-red-500/20 text-red-400 rounded-full 
+           text-xs font-medium border border-red-500/30;
+  }
+
+  .badge-warning {
+    @apply px-3 py-1 bg-yellow-500/20 text-yellow-400 rounded-full 
+           text-xs font-medium border border-yellow-500/30;
+  }
+}
+
+/* Utility Classes */
+@layer utilities {
+  .text-gradient {
+    @apply bg-gradient-to-r from-iot-red-400 to-iot-burgundy-400 bg-clip-text text-transparent;
+  }
+
+  .bg-glass {
+    @apply bg-white/5 backdrop-blur-xl border border-white/10;
+  }
+
+  .border-glass {
+    @apply border border-white/10;
+  }
+
+  .shadow-glow {
+    box-shadow: 0 0 40px rgba(220, 38, 38, 0.3);
+  }
+}
+
+/* Additional Custom Styles */
+.animate-fade-in {
+  animation: fadeIn 0.5s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Loader */
+.loader {
+  border: 3px solid rgba(255, 255, 255, 0.1);
+  border-radius: 50%;
+  border-top: 3px solid #dc2626;
+  width: 40px;
+  height: 40px;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
