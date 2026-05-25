@@ -11,7 +11,13 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        //
+        // Register middleware aliases
+        $middleware->alias([
+            'check_role' => \App\Http\Middleware\CheckRole::class,
+            'check_permission' => \App\Http\Middleware\CheckPermission::class,
+            'api_throttle' => \App\Http\Middleware\ApiThrottle::class,
+            'api_verify_device' => \App\Http\Middleware\VerifyDeviceToken::class,
+        ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         //

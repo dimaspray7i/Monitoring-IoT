@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" class="dark">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -22,11 +22,40 @@
 
     <style>
         [x-cloak] { display: none !important; }
+        /* Custom scrollbar for desktop */
+        body::-webkit-scrollbar { width: 10px; height: 10px; }
+        body::-webkit-scrollbar-track { background: transparent; }
+        body::-webkit-scrollbar-thumb { background-color: rgba(255,255,255,0.06); border-radius: 10px; border: 2px solid transparent; background-clip: padding-box; }
+        body::-webkit-scrollbar-thumb:hover { background-color: rgba(255,255,255,0.12); }
+        /* UI polish: simple fade utilities for skeletons and reveals */
+        .iot-fade { transition: opacity .36s ease; }
+        .iot-hidden { opacity: 0 !important; }
+        .iot-visible { opacity: 1 !important; }
+        @media (prefers-reduced-motion: reduce) {
+            .iot-fade { transition: none; }
+        }
+        /* Staggered list entrance */
+        .stagger-list .stagger-item { opacity: 0; transform: translateY(8px); transition: opacity .36s ease, transform .36s ease; transition-delay: calc(var(--i,0) * 40ms); }
+        .stagger-list.show .stagger-item { opacity: 1; transform: none; }
+        @media (prefers-reduced-motion: reduce) {
+            .stagger-list .stagger-item { transition: none; }
+        }
     </style>
+    <script>
+        (function() {
+            try {
+                const pref = localStorage.getItem('iot_dark_mode');
+                if (pref === 'light') document.documentElement.classList.remove('dark');
+                else if (pref === 'dark') document.documentElement.classList.add('dark');
+            } catch(e) {
+                // ignore
+            }
+        })();
+    </script>
 </head>
 <body class="font-sans antialiased bg-iot-darker text-white">
 
-    <div class="min-h-screen flex" x-data="{ sidebarOpen: true }">
+    <div class="min-h-screen flex" x-data="{ sidebarOpen: window.innerWidth >= 1024 }" x-init="() => { window.addEventListener('resize', () => { sidebarOpen = window.innerWidth >= 1024 }) }">
         
         <!-- ================= SIDEBAR ================= -->
         <aside class="fixed inset-y-0 left-0 z-50 w-64 bg-iot-dark/95 backdrop-blur-xl border-r border-white/5 transition-transform duration-300 ease-in-out transform lg:translate-x-0 lg:static lg:inset-0"
@@ -91,7 +120,7 @@
             <div class="fixed bottom-0 left-0 w-1/3 h-1/3 bg-iot-burgundy-600/10 rounded-full blur-[120px] pointer-events-none z-0"></div>
 
             <!-- Topbar -->
-            <header class="h-20 glass-card border-b-0 border-l-0 border-r-0 rounded-none flex items-center justify-between px-8 z-10">
+            <header class="h-20 glass-card border-b-0 border-l-0 border-r-0 rounded-none flex items-center justify-between px-4 lg:px-8 z-10">
                 
                 <!-- Mobile Menu Button -->
                 <button @click="sidebarOpen = !sidebarOpen" class="lg:hidden text-white/70 hover:text-white">
@@ -110,6 +139,14 @@
 
                 <!-- Right Side Actions -->
                 <div class="flex items-center gap-6">
+                    <!-- Dark Mode Toggle -->
+                    <button id="themeToggle" class="text-white/60 hover:text-white" title="Toggle theme" onclick="(function(){
+                        const html = document.documentElement;
+                        const isDark = html.classList.toggle('dark');
+                        try { localStorage.setItem('iot_dark_mode', isDark ? 'dark' : 'light'); } catch(e){}
+                    })()">
+                        <svg id="themeIcon" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path id="themePath" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m8.66-9h-1M4.34 12h-1M18.36 5.64l-.7.7M6.34 17.66l-.7.7M18.36 18.36l-.7-.7M6.34 6.34l-.7-.7M12 7a5 5 0 100 10 5 5 0 000-10z"></path></svg>
+                    </button>
                     <!-- Notification -->
                     <div class="relative cursor-pointer group">
                         <svg class="w-6 h-6 text-white/60 group-hover:text-white transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"></path></svg>
@@ -138,4 +175,13 @@
     </div>
 
 </body>
+<script>
+    document.addEventListener('DOMContentLoaded', function(){
+        document.querySelectorAll('.stagger-list').forEach(list => {
+            const items = Array.from(list.querySelectorAll('.stagger-item'));
+            items.forEach((el, i) => el.style.setProperty('--i', i));
+            requestAnimationFrame(() => list.classList.add('show'));
+        });
+    });
+</script>
 </html>

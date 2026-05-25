@@ -1,0 +1,28 @@
+UI: add skeleton loaders, animations, scrollbar; add Feature tests
+
+- Add reusable skeleton component and apply to charts and heavy lists (devices, sensors, alerts, activity-logs).
+- Add fade utilities and staggered list entrance animations; subtle hover scale on primary buttons.
+- Add custom desktop scrollbar CSS and small JS helpers (respecting prefers-reduced-motion).
+- Apply skeletons and staggered animations to list views; minor JS wiring for graceful reveals.
+- Add Feature tests: `SensorCrudTest`, `ChartApiTest` and fix test auth/ownership scaffolding.
+- Add `CHANGELOG.md` and `RELEASE_NOTES.md`.
+
+Files changed/added (high level):
+- resources/views/components/skeleton.blade.php (new)
+- resources/views/layouts/app.blade.php (updated)
+- resources/views/components/primary-button.blade.php (updated)
+- resources/views/sensors/*.blade.php (updated)
+- resources/views/devices/index.blade.php (updated)
+- resources/views/alerts/index.blade.php (updated)
+- resources/views/activity-logs/index.blade.php (updated)
+- tests/Feature/SensorCrudTest.php (new)
+- tests/Feature/ChartApiTest.php (new)
+- CHANGELOG.md (new)
+- RELEASE_NOTES.md (new)
+
+Run locally:
+```
+git add -A
+git commit -m "UI: add skeleton loaders, animations, scrollbar; add Feature tests"
+git push origin YOUR_BRANCH
+```

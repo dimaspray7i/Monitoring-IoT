@@ -42,7 +42,13 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
     // 5. Alert / Notifikasi
     Route::get('/alerts', [AlertController::class, 'index'])->name('alerts.index');
-    Route::post('/alerts/read/{id}', [AlertController::class, 'markRead'])->name('alerts.read');
+    Route::get('/alerts/{alert}', [AlertController::class, 'show'])->name('alerts.show');
+    Route::post('/alerts/{id}/read', [AlertController::class, 'markRead'])->name('alerts.read');
+    Route::post('/alerts/{id}/resolve', [AlertController::class, 'resolve'])->name('alerts.resolve');
+    Route::post('/alerts/{id}/reopen', [AlertController::class, 'reopen'])->name('alerts.reopen');
+    Route::delete('/alerts/{id}', [AlertController::class, 'destroy'])->name('alerts.destroy');
+    Route::get('/alerts/unread-count', [AlertController::class, 'getUnreadCount'])->name('alerts.unread-count');
+    Route::post('/alerts/mark-all-read', [AlertController::class, 'markAllRead'])->name('alerts.mark-all-read');
 
     // 6. Riwayat Aktivitas (Logs)
     Route::get('/activity-logs', [ActivityLogController::class, 'index'])->name('activity-logs.index');
@@ -51,6 +57,30 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/profile', [App\Http\Controllers\ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [App\Http\Controllers\ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [App\Http\Controllers\ProfileController::class, 'destroy'])->name('profile.destroy');
+
+});
+
+// --- API ROUTES FOR IOT DEVICES ---
+Route::prefix('api')->middleware(['throttle:60,1'])->group(function () {
+    
+    // ===== CHART DATA (Real-time Graph) - Requires Auth =====
+    Route::middleware('auth')->group(function () {
+        Route::get('/chart-data/{sensor_id}', [App\Http\Controllers\Api\ChartController::class, 'getData']);
+        Route::get('/chart-data-multiple', [App\Http\Controllers\Api\ChartController::class, 'getMultiple']);
+        Route::get('/sensor-stats/{sensor_id}', [App\Http\Controllers\Api\ChartController::class, 'getStats']);
+    });
+    
+    // ===== IOT DEVICE DATA (from ESP32) - Requires Device Token =====
+    Route::middleware(['api_verify_device'])->group(function () {
+        // Terima Data Sensor dari ESP32
+        Route::post('/sensor-data', [App\Http\Controllers\Api\IoTController::class, 'storeSensorData']);
+        
+        // Cek Status Relay dari ESP32
+        Route::get('/relay-status/{device_code}/{relay_name}', [App\Http\Controllers\Api\IoTController::class, 'getRelayStatus']);
+        
+        // Update Status Relay dari ESP32 (Sync)
+        Route::post('/relay-control', [App\Http\Controllers\Api\IoTController::class, 'updateRelayFromHardware']);
+    });
 
 });
 
